@@ -105,8 +105,8 @@ The site always opens in English; visitors switch to PT with the language toggle
 
 ### LinkedIn pipeline (local)
 
-1. **`npm run linkedin:login`** — Opens Chromium with a persistent profile (`.linkedin/browser-profile`). Log in once; session is reused.
-2. **`SYNC_LINKEDIN=1 npm run sync:linkedin`** — Scrapes profile in PT and EN, merges locales, normalizes experiences and testimonials, optionally translates testimonials, writes `public/data/profile.json`.
+1. **`pnpm linkedin:login`** — Opens Chromium with a persistent profile (`.linkedin/browser-profile`). Log in once; session is reused.
+2. **`SYNC_LINKEDIN=1 pnpm sync:linkedin`** — Scrapes profile in PT and EN, merges locales, normalizes experiences and testimonials, optionally translates testimonials, writes `public/data/profile.json`.
 3. Commit `profile.json` and deploy.
 
 Set `LINKEDIN_PROFILE_URL` in `.env` (see `.env.example`). No query string; the sync adds `?locale=pt_BR` / `?locale=en_US`.
@@ -122,7 +122,7 @@ Set `LINKEDIN_PROFILE_URL` in `.env` (see `.env.example`). No query string; the 
 ## Requirements
 
 - **Node.js** 24.x (see `engines` in `package.json` and `.nvmrc`)
-- npm
+- pnpm 10 (version pinned in `packageManager`; `corepack enable` or install pnpm)
 
 ---
 
@@ -131,8 +131,8 @@ Set `LINKEDIN_PROFILE_URL` in `.env` (see `.env.example`). No query string; the 
 ```bash
 git clone https://github.com/zaqueu-1/portfolio.git
 cd portfolio
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Open [http://localhost:5175](http://localhost:5175).
@@ -141,13 +141,13 @@ Open [http://localhost:5175](http://localhost:5175).
 
 | Command | Description |
 |---------|-------------|
-| `npm run dev` | Vite dev server |
-| `npm run build` | Typecheck + production build → `dist/` |
-| `npm run preview` | Preview production build |
-| `npm test` | Vitest (watch in dev) |
-| `npm run linkedin:login` | Manual LinkedIn login (local session) |
-| `SYNC_LINKEDIN=1 npm run sync:linkedin` | Scrape LinkedIn → `public/data/profile.json` |
-| `npm run translate:testimonials` | Re-translate testimonials only |
+| `pnpm dev` | Vite dev server |
+| `pnpm build` | Typecheck + production build → `dist/` |
+| `pnpm preview` | Preview production build |
+| `pnpm test` | Vitest (watch in dev) |
+| `pnpm linkedin:login` | Manual LinkedIn login (local session) |
+| `SYNC_LINKEDIN=1 pnpm sync:linkedin` | Scrape LinkedIn → `public/data/profile.json` |
+| `pnpm translate:testimonials` | Re-translate testimonials only |
 
 ### Environment
 
@@ -160,8 +160,8 @@ LINKEDIN_PROFILE_URL=https://www.linkedin.com/in/your-handle/
 ### Updating profile data
 
 ```bash
-npm run linkedin:login          # if session expired
-SYNC_LINKEDIN=1 npm run sync:linkedin
+pnpm linkedin:login          # if session expired
+SYNC_LINKEDIN=1 pnpm sync:linkedin
 # review public/data/profile.json
 git add public/data/profile.json
 git commit -m "chore: sync profile from LinkedIn"
@@ -175,13 +175,13 @@ Review bilingual copy after sync; machine translation may need manual edits.
 
 Deployed to **StayCloud** as a Node app:
 
-- `npm run build` — type-check, build the SPA to `dist/` and the server to `dist-server/`
-- `npm start` — `node dist-server/index.js` serves `dist/` (SPA fallback) and `POST /api/contact`
+- `pnpm build` — type-check, build the SPA to `dist/` and the server to `dist-server/`
+- `pnpm start` — `node dist-server/index.js` serves `dist/` (SPA fallback) and `POST /api/contact`
 - Node **24.x** via `package.json` `engines`; port from `PORT` (default 3000)
 - Runtime env: `RESEND_API_KEY` (set in the StayCloud panel)
 
 ```bash
-npx @staysdev/setup deploy
+pnpm --package=@staysdev/setup dlx staycloud deploy
 ```
 
 ---

@@ -2,8 +2,8 @@
  * Sync manual via Playwright (grátis) — scrape do SEU perfil logado.
  * Produção: public/data/profile.json commitado (zero scrape em runtime).
  *
- * 1. npm run linkedin:login   (uma vez / quando sessão expirar)
- * 2. SYNC_LINKEDIN=1 npm run sync:linkedin
+ * 1. pnpm linkedin:login   (uma vez / quando sessão expirar)
+ * 2. SYNC_LINKEDIN=1 pnpm sync:linkedin
  */
 import "dotenv/config"
 import { writeFileSync, mkdirSync } from "node:fs"
@@ -21,7 +21,7 @@ import type { Profile } from "../src/types/profile"
 async function main() {
   if (process.env.SYNC_LINKEDIN !== "1") {
     console.error(
-      "Sync opt-in.\n  npm run linkedin:login\n  SYNC_LINKEDIN=1 npm run sync:linkedin",
+      "Sync opt-in.\n  pnpm linkedin:login\n  SYNC_LINKEDIN=1 pnpm sync:linkedin",
     )
     process.exit(1)
   }

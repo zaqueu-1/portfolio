@@ -6,9 +6,10 @@
   "engines": {
     "node": "24.x"
   },
+  "packageManager": "pnpm@10.33.0",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && npm run build:server",
+    "build": "tsc -b && vite build && pnpm build:server",
     "build:server": "vite build --ssr server/index.ts --outDir dist-server",
     "start": "node dist-server/index.js",
     "preview": "vite preview",
@@ -42,7 +43,7 @@
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^14.6.1",
-    "@tron/claude-config": "git+https://github.com/zaqueu-1/tron-claude-config.git",
+    "@tron/claude-config": "git+https://github.com/zaqueu-1/exonous.git",
     "@types/react": "^19.1.6",
     "@types/react-dom": "^19.1.5",
     "@types/sanitize-html": "^2.16.1",
