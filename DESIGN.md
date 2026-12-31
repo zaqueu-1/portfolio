@@ -243,7 +243,7 @@ Inline blocks, 1px border, uppercase, compact padding `0.35rem 0.65rem`.
 When adding components:
 
 ```bash
-npx shadcn@latest add <component>
+pnpm dlx shadcn@latest add <component>
 ```
 
 Ensure new styles respect uppercase mono and lilac hover conventions.
@@ -286,4 +286,4 @@ Ensure new styles respect uppercase mono and lilac hover conventions.
 4. **Header fade** — Tune `.site-header__fade` gradient stops and `height`.
 5. **New sections** — Reuse `.layout-shell`, `SectionHeading`, and existing `.ds-*` classes before introducing one-off sizes.
 
-After token changes, run `npm run build` and verify hero, experience cards, and mobile sheet at common breakpoints (375px, 768px, 1280px).
+After token changes, run `pnpm build` and verify hero, experience cards, and mobile sheet at common breakpoints (375px, 768px, 1280px).

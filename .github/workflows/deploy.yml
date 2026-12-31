@@ -21,14 +21,16 @@ jobs:
         with:
           persist-credentials: false
 
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
-          cache: npm
+          cache: pnpm
 
-      - run: npm ci
-      - run: npm test -- --run
-      - run: npm run build
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test --run
+      - run: pnpm build
 
   deploy:
     needs: verify
@@ -41,6 +43,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -59,7 +63,7 @@ jobs:
           node -e 'require("node:fs").writeFileSync(".staycloud/credentials.json", JSON.stringify({ accessToken: process.env.STAYCLOUD_ACCESS_TOKEN }))'
 
       - name: Deploy
-        run: npx --yes @staysdev/setup@0.1.3 deploy
+        run: pnpm --package=@staysdev/setup@0.1.3 dlx staycloud deploy < /dev/null
 
       - name: Remove StayCloud credentials
         if: always()

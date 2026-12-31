@@ -1,6 +1,6 @@
 /**
  * Abre Google Chrome com perfil persistente (modo normal, não anônimo).
- * Uso: npm run linkedin:login
+ * Uso: pnpm linkedin:login
  */
 import {
   hasLinkedInSession,
@@ -38,7 +38,7 @@ async function main() {
     const msg = e instanceof Error ? e.message : String(e)
     if (msg.includes("closed")) {
       console.log("\n✓ Perfil salvo em .linkedin/browser-profile")
-      console.log("  SYNC_LINKEDIN=1 npm run sync:linkedin")
+      console.log("  SYNC_LINKEDIN=1 pnpm sync:linkedin")
       return
     }
     throw e
@@ -46,7 +46,7 @@ async function main() {
 
   console.log("\n✓ Login detectado. Perfil salvo em .linkedin/browser-profile")
   console.log("  Pode fechar o Chrome.")
-  console.log("  Próximo: SYNC_LINKEDIN=1 npm run sync:linkedin\n")
+  console.log("  Próximo: SYNC_LINKEDIN=1 pnpm sync:linkedin\n")
 
   await context.close()
 }

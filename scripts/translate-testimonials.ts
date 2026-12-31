@@ -1,6 +1,6 @@
 /**
  * Re-traduz/adapta depoimentos em public/data/profile.json (sem scrape).
- * npm run translate:testimonials
+ * pnpm translate:testimonials
  */
 import { readFileSync, writeFileSync } from "node:fs"
 import { translateTestimonials } from "../src/lib/linkedin/translate-testimonials"

@@ -361,7 +361,7 @@ async function extractTestimonials(page: Page): Promise<ScrapedTestimonial[]> {
 
 async function assertLoggedIn(page: Page) {
   if (page.url().includes("/login") || page.url().includes("/checkpoint")) {
-    throw new Error("Sessão expirada. Rode: npm run linkedin:login")
+    throw new Error("Sessão expirada. Rode: pnpm linkedin:login")
   }
 }
 
@@ -372,7 +372,7 @@ export async function scrapeLinkedInProfile(
 ): Promise<ScrapedLocaleData> {
   if (!hasLinkedInSession()) {
     throw new Error(
-      "Sessão LinkedIn não encontrada. Rode primeiro:\n  npm run linkedin:login",
+      "Sessão LinkedIn não encontrada. Rode primeiro:\n  pnpm linkedin:login",
     )
   }
 
